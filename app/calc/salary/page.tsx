@@ -4,15 +4,21 @@ import NextStep from "@/components/NextStep";
 import RelatedTools from "@/components/RelatedTools";
 import Link from "next/link";
 import SalaryCalculator from "@/components/SalaryCalculator";
+import { calcSalary } from "@/lib/salary";
+import { formatWon } from "@/lib/date";
 import AdSlot from "@/components/AdSlot";
 import CalcNotes from "@/components/CalcNotes";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { jsonLdScript } from "@/lib/json-ld";
 
+// 설명문의 예시 금액 — 계산기와 같은 엔진에서 뽑는다(요율이 바뀌면 함께 바뀐다).
+const EXAMPLE = calcSalary({ annualSalary: 40_000_000, monthlyNonTax: 200_000, dependents: 1 });
+if (!EXAMPLE.ok) throw new Error("연봉 4,000만원 예시 계산 실패");
+const EXAMPLE_NET_MAN = Math.round(EXAMPLE.result.monthlyNet / 10_000);
+
 export const metadata: Metadata = {
   title: "연봉 실수령액 계산기 — 4대보험·세금 떼면 월 얼마?",
-  description:
-    "연봉만 넣으면 국민연금·건강보험·고용보험과 근로소득세를 뗀 월 실수령액을 바로 계산합니다. 비과세액과 부양가족 수까지 반영한 2026년 기준 계산기.",
+  description: `연봉 4,000만원이면 월 실수령액은 약 ${EXAMPLE_NET_MAN}만원입니다(부양가족 1명·식대 월 20만원 비과세 기준). 연봉만 넣으면 4대보험과 근로소득세를 뗀 금액을 비과세·부양가족까지 반영해 바로 계산합니다.`,
   alternates: { canonical: "/calc/salary" },
 };
 
@@ -34,6 +40,14 @@ const faq = [
     a: "아닙니다. 국민연금은 기준소득월액 상한(2026.7~2027.6 기준 659만원)이 있어, 월 과세급여가 이 금액을 넘으면 근로자 부담이 313,020원에서 고정됩니다. 반면 건강보험은 상한이 사실상 없어 급여에 비례해 계속 늘어납니다.",
   },
 ];
+
+// 연봉별 실수령액 표 — 계산기와 같은 엔진으로 빌드할 때 계산한다(요율이 바뀌면 표도 따라온다).
+const NET_TABLE = [2400, 3000, 3600, 4000, 5000, 6000, 7000, 8000, 10000].flatMap((man) => {
+  const o = calcSalary({ annualSalary: man * 10_000, monthlyNonTax: 200_000, dependents: 1 });
+  if (!o.ok) return [];
+  const label = man >= 10000 ? `${man / 10000}억원` : `${man.toLocaleString("ko-KR")}만원`;
+  return [{ label, net: o.result.monthlyNet, deduction: o.result.monthlyDeduction }];
+});
 
 export default function SalaryPage() {
   const jsonLd = {
@@ -76,7 +90,37 @@ export default function SalaryPage() {
       <NextStep calc="/calc/salary" />
 
       <section className="mt-10 space-y-4 text-[15px] leading-relaxed">
-        <h2 className="text-xl font-bold">실수령액은 왜 연봉의 100%가 아닐까</h2>
+        <h2 className="text-xl font-bold">연봉별 월 실수령액 표</h2>
+        <p>
+          자주 찾는 연봉 구간의 실수령액을 같은 조건으로 미리 계산했습니다. 내 조건이 다르면 위 계산기에
+          직접 넣어 보세요.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="mt-2 w-full min-w-[300px] border-collapse text-sm">
+            <thead>
+              <tr className="border-b-2 border-border-soft text-left">
+                <th className="py-2 pr-3 font-bold">연봉</th>
+                <th className="py-2 pr-3 font-bold">월 실수령액</th>
+                <th className="py-2 font-bold">월 공제액</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NET_TABLE.map((r) => (
+                <tr key={r.label} className="border-b border-border-soft">
+                  <td className="py-2 pr-3 font-bold">{r.label}</td>
+                  <td className="py-2 pr-3">{formatWon(r.net)}</td>
+                  <td className="py-2">{formatWon(r.deduction)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted">
+          부양가족 1명(본인)·비과세 식대 월 20만원 기준, 이 계산기와 같은 식으로 계산한 추정치입니다.
+          부양가족이 많거나 비과세가 크면 실수령액이 더 많습니다.
+        </p>
+
+        <h2 className="mt-8 text-xl font-bold">실수령액은 왜 연봉의 100%가 아닐까</h2>
         <p>
           세전 연봉을 12로 나눈 금액이 그대로 통장에 들어오지 않는 이유는 매달
           네 가지 사회보험료와 두 가지 세금이 빠지기 때문입니다. 국민연금

@@ -6,6 +6,7 @@ import { formatWon } from "@/lib/date";
 import { calcSalary } from "@/lib/salary";
 
 const DEP_OPTIONS = [1, 2, 3, 4, 5, 6];
+const PRESETS = [3000, 4000, 5000, 6000, 8000];
 
 const selectClass =
   "w-full rounded-xl border border-border-soft bg-card px-4 py-2.5 text-base outline-none transition-colors focus:border-accent";
@@ -37,6 +38,23 @@ export default function SalaryCalculator() {
         onChange={setSalary}
         placeholder="예: 5000"
       />
+      <div className="-mt-2 mb-5 flex flex-wrap gap-2" role="group" aria-label="연봉 빠른 선택">
+        {PRESETS.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => setSalary(String(p))}
+            aria-pressed={salary === String(p)}
+            className={`rounded-full border px-3.5 py-2 text-sm font-bold transition-colors ${
+              salary === String(p)
+                ? "border-accent bg-accent text-on-accent"
+                : "border-border-soft text-muted hover:border-accent"
+            }`}
+          >
+            {p.toLocaleString("ko-KR")}만
+          </button>
+        ))}
+      </div>
       <div className="mb-5 grid grid-cols-2 gap-3">
         <MoneyField
           label="월 비과세액"
