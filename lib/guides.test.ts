@@ -119,6 +119,7 @@ describe("가이드 데이터", () => {
       "/calc/severance",
       "/calc/hourly",
       "/calc/insurance",
+      "/calc/annual-leave",
     ]);
     const bad = guides
       .filter((g) => g.cta && !calcs.has(g.cta.href))

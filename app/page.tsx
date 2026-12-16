@@ -33,6 +33,12 @@ const TOOLS = [
     desc: "국민연금·건강·장기요양·고용, 항목별로 얼마씩",
     badge: "4대보험",
   },
+  {
+    href: "/calc/annual-leave",
+    title: "연차 계산기",
+    desc: "입사일로 지금 쓸 수 있는 연차·사용 기한·연차수당 계산",
+    badge: "연차",
+  },
 ];
 
 export const metadata: Metadata = {

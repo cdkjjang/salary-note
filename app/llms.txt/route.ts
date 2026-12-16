@@ -27,6 +27,7 @@ const LLMS_TXT = `# ${SITE_NAME}
 - [퇴직금 계산](${SITE_URL}/calc/severance)
 - [시급·주휴수당](${SITE_URL}/calc/hourly)
 - [4대보험료](${SITE_URL}/calc/insurance)
+- [연차 계산](${SITE_URL}/calc/annual-leave)
 
 ## 가이드 (${guides.length}편, 최근 갱신 순)
 ${GUIDE_LINES}

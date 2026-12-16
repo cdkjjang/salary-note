@@ -230,7 +230,7 @@ export const guides11: Guide[] = [
       },
     ],
     related: ["severance-guide", "ordinary-wage", "paid-leave-types", "inclusive-wage"],
-    cta: { href: "/calc/hourly", label: "통상시급 계산해보기" },
+    cta: { href: "/calc/annual-leave", label: "내 연차 일수 계산해보기" },
   },
   {
     slug: "weekly-holiday-allowance",

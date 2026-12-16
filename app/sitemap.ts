@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/calc/severance`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/calc/hourly`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/calc/insurance`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/calc/annual-leave`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/guide`, lastModified: CONTENT_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: STATIC_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/editorial`, lastModified: STATIC_UPDATED, changeFrequency: "yearly", priority: 0.4 },

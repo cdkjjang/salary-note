@@ -7,6 +7,7 @@ const TOOL_LINKS = [
   { href: "/calc/severance", label: "퇴직금 계산기" },
   { href: "/calc/hourly", label: "시급·주휴수당 계산기" },
   { href: "/calc/insurance", label: "4대보험료 계산기" },
+  { href: "/calc/annual-leave", label: "연차 계산기" },
   { href: "/guide", label: "급여 가이드" },
 ];
 

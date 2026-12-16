@@ -81,6 +81,26 @@ export const RELATED_TOOLS: Record<string, RelatedTool[]> = {
       href: "https://tax.lifebanjang.com/calc/year-end",
     },
   ],
+  "/calc/annual-leave": [
+    {
+      question: "육아휴직을 쓰면 급여는 얼마나 나오나요",
+      note: "육아노트",
+      tool: "육아휴직 급여 계산기",
+      href: "https://baby.lifebanjang.com/calc/parental-leave",
+    },
+    {
+      question: "남은 연차를 두고 퇴사하면 실업급여는 얼마인가요",
+      note: "퇴사노트",
+      tool: "실업급여 계산기",
+      href: "https://toesa.lifebanjang.com/calc/benefit",
+    },
+    {
+      question: "퇴사 전에 수급자격부터 확인하려면",
+      note: "퇴사노트",
+      tool: "수급자격 계산기",
+      href: "https://toesa.lifebanjang.com/calc/eligibility",
+    },
+  ],
   "/calc/insurance": [
     {
       question: "낸 만큼 국민연금을 얼마나 받게 되나요",
