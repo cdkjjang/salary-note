@@ -351,7 +351,7 @@ export const guides2: Guide[] = [
       },
     ],
     related: ["ordinary-wage", "probation-pay", "weekly-holiday-allowance"],
-    cta: { href: "/calc/hourly", label: "시급·주휴수당 계산해보기" },
+    cta: { href: "/calc/overtime", label: "법정 야근수당 계산해보기" },
   },
   {
     slug: "salary-negotiation",

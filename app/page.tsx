@@ -39,6 +39,12 @@ const TOOLS = [
     desc: "입사일로 지금 쓸 수 있는 연차·사용 기한·연차수당 계산",
     badge: "연차",
   },
+  {
+    href: "/calc/overtime",
+    title: "야간·연장·휴일수당 계산기",
+    desc: "연장 1.5배·야간 0.5배·휴일 8시간 초과 2배, 5인 미만 기준까지",
+    badge: "수당",
+  },
 ];
 
 export const metadata: Metadata = {

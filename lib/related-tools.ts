@@ -81,6 +81,26 @@ export const RELATED_TOOLS: Record<string, RelatedTool[]> = {
       href: "https://tax.lifebanjang.com/calc/year-end",
     },
   ],
+  "/calc/overtime": [
+    {
+      question: "야근수당이 늘면 연말정산에서 더 내나요",
+      note: "세금노트",
+      tool: "연말정산 계산기",
+      href: "https://tax.lifebanjang.com/calc/year-end",
+    },
+    {
+      question: "야근이 잦던 회사를 그만두면 실업급여는 얼마인가요",
+      note: "퇴사노트",
+      tool: "실업급여 계산기",
+      href: "https://toesa.lifebanjang.com/calc/benefit",
+    },
+    {
+      question: "늦게 퇴근해도 대중교통비 환급을 받나요",
+      note: "청년정책노트",
+      tool: "K-패스 환급 계산기",
+      href: "https://youth.lifebanjang.com/calc/kpass",
+    },
+  ],
   "/calc/annual-leave": [
     {
       question: "육아휴직을 쓰면 급여는 얼마나 나오나요",

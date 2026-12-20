@@ -7,7 +7,7 @@
 
 - Next.js 16.2.10 (App Router) + TypeScript + Tailwind CSS 4. DB·로그인·결제 없음, 전부 정적.
 - 개발 서버: 워크스페이스 `.claude/launch.json`의 `salary-note-dev` (포트 3600, preview_start 사용)
-- 빌드: `npm run build` / 테스트: `npm test` (vitest 65개)
+- 빌드: `npm run build` / 테스트: `npm test` (vitest 90개)
 - Node는 포터블: 명령 앞에 `$env:Path = "E:\클로드\tools\node;$env:Path"` 필요
 - 배포: `git push origin main` (Vercel 자동 배포)만 사용. 절차는 `DEPLOY.md`
 - 도메인: salary.lifebanjang.com (허브 lifebanjang-hub의 `lib/notes.ts`에 등록)
@@ -20,6 +20,8 @@
   - `lib/salary.ts` 연봉→월 실수령액 (근로소득공제·기본세율·근로소득세액공제 → 연 소득세 추정, insurance 재사용)
   - `lib/severance.ts` 퇴직금 (1일 평균임금×30×재직일수/365, 상여 3/12 가산)
   - `lib/hourly.ts` 시급·최저임금·주휴수당·월 209시간 환산
+  - `lib/annual-leave.ts` 연차 일수·미사용 수당 (근로기준법 제60조, 2026-12-16, `/calc/annual-leave`)
+  - `lib/overtime.ts` 연장·야간·휴일근로 수당 (2026-12-20, `/calc/overtime`) — 근로기준법 제56조(연장 50%, 휴일 8시간까지 50%·초과 100%, 야간 22~06시 50%), 통상시급 = 월 ÷ 209(시행령 제6조②4). **5인 미만은 가산 0**(시행령 제7조 별표 1 — 2026.12.7 개정본 제4장은 제54·55①·63조뿐, 2026-12-20 원문 PDF 확인). 야간은 겹쳐 붙으므로 가산분 0.5배만 계산하고 기본 임금은 다시 더하지 않는다. 휴일 8시간 판정은 하루 단위 — 입력도 하루치
 - 가이드 글 **19편**: `lib/guides-1.ts`~`guides-12.ts`, `lib/guides.ts`(집계)
   - `guides-12.ts`(2026-10 신규) `wage-arrears-penalty` — 근로기준법 2026.4.7 개정(10.8 시행)으로 임금체불
     벌칙이 제109조(3년·3천만)에서 **제107조(5년·5천만)**로 옮겨졌다. 진정·대지급금은 `unpaid-wage` 몫이니

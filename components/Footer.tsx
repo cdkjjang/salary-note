@@ -8,6 +8,7 @@ const TOOL_LINKS = [
   { href: "/calc/hourly", label: "시급·주휴수당 계산기" },
   { href: "/calc/insurance", label: "4대보험료 계산기" },
   { href: "/calc/annual-leave", label: "연차 계산기" },
+  { href: "/calc/overtime", label: "야간·연장수당 계산기" },
   { href: "/guide", label: "급여 가이드" },
 ];
 

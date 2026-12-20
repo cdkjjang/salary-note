@@ -28,6 +28,7 @@ const LLMS_TXT = `# ${SITE_NAME}
 - [시급·주휴수당](${SITE_URL}/calc/hourly)
 - [4대보험료](${SITE_URL}/calc/insurance)
 - [연차 계산](${SITE_URL}/calc/annual-leave)
+- [야간·연장·휴일수당](${SITE_URL}/calc/overtime)
 
 ## 가이드 (${guides.length}편, 최근 갱신 순)
 ${GUIDE_LINES}

@@ -120,6 +120,7 @@ describe("가이드 데이터", () => {
       "/calc/hourly",
       "/calc/insurance",
       "/calc/annual-leave",
+      "/calc/overtime",
     ]);
     const bad = guides
       .filter((g) => g.cta && !calcs.has(g.cta.href))
