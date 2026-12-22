@@ -71,6 +71,7 @@ export interface SalaryInput {
   annualSalary: number; // 계약 연봉 (비과세 포함)
   monthlyNonTax: number; // 월 비과세액 (식대 등)
   dependents: number; // 기본공제 대상 인원 (본인 포함, 최소 1)
+  asOf?: Date; // 4대보험 요율을 고를 시점 (기본: 오늘)
 }
 
 export interface SalaryResult {
@@ -115,7 +116,7 @@ export function calcSalary(
 
   const monthlyGross = annualSalary / 12;
   const taxableMonthly = Math.floor(monthlyGross) - monthlyNonTax;
-  const insurance = employeeInsurance(taxableMonthly);
+  const insurance = employeeInsurance(taxableMonthly, input.asOf);
 
   // --- 연간 근로소득세 ---
   const grossSalary = annualSalary - monthlyNonTax * 12; // 총급여

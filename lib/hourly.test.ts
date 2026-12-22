@@ -56,11 +56,13 @@ describe("weeklyHolidayPay — 주휴수당", () => {
 
 describe("calcHourly — 통합", () => {
   it("최저시급 주40시간: 최저임금 미달 아님, 주급에 주휴 포함", () => {
-    const out = calcHourly(10_320, 40);
+    // 그해 최저임금으로 확인한다 — 금액을 적으면 1월 1일에 깨진다
+    const wage = minWageFor();
+    const out = calcHourly(wage, 40);
     expect(out.ok).toBe(true);
     if (!out.ok) return;
     expect(out.result.belowMinWage).toBe(false);
-    expect(out.result.weeklyPay).toBe(10_320 * 40 + 10_320 * 8);
+    expect(out.result.weeklyPay).toBe(wage * 48);
   });
   it("최저임금 미달 감지", () => {
     const out = calcHourly(9_000, 40);

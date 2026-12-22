@@ -7,7 +7,7 @@
 
 - Next.js 16.2.10 (App Router) + TypeScript + Tailwind CSS 4. DB·로그인·결제 없음, 전부 정적.
 - 개발 서버: 워크스페이스 `.claude/launch.json`의 `salary-note-dev` (포트 3600, preview_start 사용)
-- 빌드: `npm run build` / 테스트: `npm test` (vitest 90개)
+- 빌드: `npm run build` / 테스트: `npm test` (vitest 91개)
 - Node는 포터블: 명령 앞에 `$env:Path = "E:\클로드\tools\node;$env:Path"` 필요
 - 배포: `git push origin main` (Vercel 자동 배포)만 사용. 절차는 `DEPLOY.md`
 - 도메인: salary.lifebanjang.com (허브 lifebanjang-hub의 `lib/notes.ts`에 등록)
@@ -68,7 +68,8 @@
   `RATES.pensionBaseMax/Min` (현재 2026.7~2027.6: **659만 / 41만**).
   세금노트 `lib/year-end.ts`가 같은 상한을 인라인으로 들고 있으니 **함께 고칠 것.**
 - **건강보험료율**: 매년 초 고시. `RATES.health`(근로자 **3.595%** = 7.19%의 절반)·
-  `longTermCareOfHealth`(**13.14%** = 장기요양 0.9448% ÷ 7.19%)
+  장기요양 `LONG_TERM_CARE_RATE_BY_YEAR`(2026 **13.14%** · 2027 **13.90%**, 2026-12-22 연도별 표로 전환 — 1월 1일에 국민연금과 함께 스스로 바뀐다. 퇴사노트와 같은 표).
+  `/calc/salary`·`/calc/insurance`의 2026·2027 비교표는 날짜를 고정해 계산한다
 - **국민연금 보험료율**: 2025년 개혁으로 9% → 13% **단계 인상 중**.
   `RATES.pension`(현재 근로자 **4.75%**, 총 9.5%) — 연초마다 그해 요율 확인
 - **최저임금**: 매년 8월 고시, 이듬해 1월 1일 시행. `lib/hourly.ts`의 `MIN_WAGE` 표에

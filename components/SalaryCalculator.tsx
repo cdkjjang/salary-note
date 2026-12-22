@@ -20,13 +20,20 @@ export default function SalaryCalculator() {
   const nonTaxMan = parseMoney(nonTax);
   const ready = salaryMan !== null && salaryMan > 0;
 
-  const outcome = ready
-    ? calcSalary({
+  const input = ready
+    ? {
         annualSalary: salaryMan * 10_000,
         monthlyNonTax: (nonTaxMan ?? 0) * 10_000,
         dependents: Number(dependents),
-      })
+      }
     : null;
+  const outcome = input ? calcSalary(input) : null;
+  // 2026년에 보는 사람에게만 새해 금액을 함께 보여준다. 값을 넣은 뒤에만 계산하므로
+  // 빌드 시점과 조회 시점의 날짜가 달라도 첫 화면이 어긋나지 않는다.
+  const next =
+    input && new Date().getFullYear() < 2027
+      ? calcSalary({ ...input, asOf: new Date(2027, 0, 1) })
+      : null;
 
   return (
     <section className="rounded-2xl border border-border-soft bg-card p-5 shadow-sm">
@@ -96,6 +103,15 @@ export default function SalaryCalculator() {
             연 실수령 {formatWon(outcome.result.annualNet)} · 세전 월{" "}
             {formatWon(outcome.result.monthlyGross)}
           </p>
+          {next && next.ok && (
+            <p className="mt-3 rounded-xl border border-border-soft px-4 py-3 text-[15px] leading-relaxed">
+              2027년 1월부터는 월{" "}
+              <strong>{formatWon(next.result.monthlyNet)}</strong>
+              {next.result.monthlyNet < outcome.result.monthlyNet &&
+                `, 지금보다 ${formatWon(outcome.result.monthlyNet - next.result.monthlyNet)} 줄어듭니다`}
+              . 국민연금(4.75% → 5.0%)과 장기요양(13.14% → 13.90%) 요율이 오르기 때문입니다.
+            </p>
+          )}
 
           <dl className="mt-4 space-y-1.5 border-t border-border-soft pt-4 text-[15px]">
             <p className="mb-1 text-sm font-bold text-accent-strong">

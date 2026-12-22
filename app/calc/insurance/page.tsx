@@ -6,6 +6,8 @@ import Link from "next/link";
 import InsuranceCalculator from "@/components/InsuranceCalculator";
 import AdSlot from "@/components/AdSlot";
 import CalcNotes from "@/components/CalcNotes";
+import { formatWon } from "@/lib/date";
+import { employeeInsurance } from "@/lib/insurance";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { jsonLdScript } from "@/lib/json-ld";
 
@@ -29,6 +31,17 @@ const faq = [
     q: "국민연금은 상한이 있다는데요?",
     a: "네. 국민연금은 기준소득월액 상한(2026.7~2027.6 기준 659만원)과 하한(41만원)이 있습니다. 월 과세급여가 659만원을 넘어도 그 이상은 보험료가 붙지 않아 근로자 부담이 313,020원에서 고정됩니다. 상·하한은 매년 7월 조정됩니다.",
   },
+];
+
+// 과세급여 300만원의 2026년·2027년 근로자 부담. 날짜를 고정해 언제 빌드해도 같은 표가 나온다.
+const Y2026 = employeeInsurance(3_000_000, new Date(2026, 11, 1));
+const Y2027 = employeeInsurance(3_000_000, new Date(2027, 0, 1));
+const YEAR_ROWS = [
+  { label: "국민연금", from: `4.75% · ${formatWon(Y2026.pension)}`, to: `5.0% · ${formatWon(Y2027.pension)}` },
+  { label: "건강보험", from: `3.595% · ${formatWon(Y2026.health)}`, to: `동결 · ${formatWon(Y2027.health)}` },
+  { label: "장기요양", from: `13.14% · ${formatWon(Y2026.longTermCare)}`, to: `13.90% · ${formatWon(Y2027.longTermCare)}` },
+  { label: "고용보험", from: `0.9% · ${formatWon(Y2026.employment)}`, to: `0.9% · ${formatWon(Y2027.employment)}` },
+  { label: "합계", from: formatWon(Y2026.total), to: formatWon(Y2027.total) },
 ];
 
 export default function InsurancePage() {
@@ -83,6 +96,38 @@ export default function InsurancePage() {
           이 가운데 산재보험은 전액 회사가 부담해 근로자 급여에서는 빠지지
           않습니다. 그래서 급여에서 실제로 공제되는 것은 국민연금·건강보험·
           장기요양·고용보험 네 가지입니다. 이 계산기는 근로자 부담분만 보여줍니다.
+        </p>
+
+        <h2 className="mt-8 text-xl font-bold">2027년 4대보험, 월급 300만원이면 얼마나 오르나</h2>
+        <p>
+          2027년 1월 급여부터 국민연금과 장기요양보험 요율이 오릅니다. 과세급여 300만원이면
+          근로자가 내는 돈이 한 달에 {formatWon(Y2027.total - Y2026.total)} 늘어납니다. 이 계산기는
+          2027년 1월 1일부터 새 요율로 계산합니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="mt-2 w-full min-w-[300px] border-collapse text-sm">
+            <thead>
+              <tr className="border-b-2 border-border-soft text-left">
+                <th className="py-2 pr-3 font-bold">항목</th>
+                <th className="py-2 pr-3 font-bold">2026년</th>
+                <th className="py-2 font-bold">2027년</th>
+              </tr>
+            </thead>
+            <tbody>
+              {YEAR_ROWS.map((r) => (
+                <tr key={r.label} className="border-b border-border-soft">
+                  <td className="py-2 pr-3 font-bold">{r.label}</td>
+                  <td className="py-2 pr-3">{r.from}</td>
+                  <td className="py-2">{r.to}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted">
+          근로자 부담분입니다. 장기요양 비율은 급여가 아니라 건강보험료에 곱합니다. 2027년
+          장기요양보험료율은 2026년 10월 30일 장기요양위원회가 정한 값으로, 12월 22일 현재 시행령
+          개정은 공포 전입니다. 고용보험료율 인상안은 확정되지 않아 0.9%로 적었습니다.
         </p>
 
         {/* 두 번째 광고 자리 — 해설 끝, 자주 묻는 질문 앞 */}

@@ -49,6 +49,18 @@ const NET_TABLE = [2400, 3000, 3600, 4000, 5000, 6000, 7000, 8000, 10000].flatMa
   return [{ label, net: o.result.monthlyNet, deduction: o.result.monthlyDeduction }];
 });
 
+// 2026년과 2027년 요율로 같은 연봉을 계산한 비교표. 날짜를 고정해 언제 빌드해도 같은 표가 나온다.
+const YEAR_TABLE = [2400, 3000, 4000, 5000, 6000, 8000, 10000].flatMap((man) => {
+  const base = { annualSalary: man * 10_000, monthlyNonTax: 200_000, dependents: 1 };
+  const before = calcSalary({ ...base, asOf: new Date(2026, 11, 1) });
+  const after = calcSalary({ ...base, asOf: new Date(2027, 0, 1) });
+  if (!before.ok || !after.ok) return [];
+  const label = man >= 10000 ? `${man / 10000}억원` : `${man.toLocaleString("ko-KR")}만원`;
+  return [
+    { label, net: after.result.monthlyNet, diff: before.result.monthlyNet - after.result.monthlyNet },
+  ];
+});
+
 export default function SalaryPage() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -120,6 +132,39 @@ export default function SalaryPage() {
           부양가족이 많거나 비과세가 크면 실수령액이 더 많습니다.
         </p>
 
+        <h2 className="mt-8 text-xl font-bold">2027년에는 실수령액이 얼마나 줄어드나</h2>
+        <p>
+          연봉이 그대로여도 2027년 1월 급여부터 통장에 들어오는 돈은 조금 줄어듭니다. 국민연금
+          근로자 부담이 4.75%에서 5.0%로, 장기요양보험료가 건강보험료의 13.14%에서 13.90%로
+          오르기 때문입니다. 건강보험료율은 3.595%로 동결됐습니다.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="mt-2 w-full min-w-[300px] border-collapse text-sm">
+            <thead>
+              <tr className="border-b-2 border-border-soft text-left">
+                <th className="py-2 pr-3 font-bold">연봉</th>
+                <th className="py-2 pr-3 font-bold">2027년 월 실수령액</th>
+                <th className="py-2 font-bold">2026년보다</th>
+              </tr>
+            </thead>
+            <tbody>
+              {YEAR_TABLE.map((r) => (
+                <tr key={r.label} className="border-b border-border-soft">
+                  <td className="py-2 pr-3 font-bold">{r.label}</td>
+                  <td className="py-2 pr-3">{formatWon(r.net)}</td>
+                  <td className="py-2">−{formatWon(r.diff)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted">
+          위 표와 같은 조건(부양가족 1명·식대 월 20만원)입니다. 장기요양보험료율은 2026년 10월 30일
+          장기요양위원회가 정한 값이며, 12월 22일 현재 시행령 개정은 공포 전입니다. 고용보험료율은
+          인상안이 확정되지 않아 0.9%로, 소득세는 지금 세율로 계산했습니다. 국민연금 상한은 2027년
+          7월에 다시 바뀝니다.
+        </p>
+
         <h2 className="mt-8 text-xl font-bold">실수령액은 왜 연봉의 100%가 아닐까</h2>
         <p>
           세전 연봉을 12로 나눈 금액이 그대로 통장에 들어오지 않는 이유는 매달
@@ -163,7 +208,7 @@ export default function SalaryPage() {
       </section>
 
       <CalcNotes
-        updated="2026-10-02"
+        updated="2026-12-22"
         basis={[
           {
             law: "국민연금법 시행령 제5조",

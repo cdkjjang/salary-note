@@ -8,8 +8,9 @@
 //  - 국민연금 기준소득월액 상·하한: 매년 7월 조정 (아래는 2026.7~2027.6 적용값)
 //  - 건강보험료율: 매년 초 보건복지부 고시 (2026년 7.19% → 근로자 3.595%)
 //    2027년도는 2026.9.8 건강보험정책심의위원회에서 7.19% 동결 — 1월에 바꿀 것이 없다.
-//  - 장기요양보험료율: 건강보험료 대비 13.14% (2026년). 2027년분은 **13.90%(소득 대비 0.9994%)** 확정 —
-//    2026-10-30 장기요양위원회 의결(복지부 보도자료 list_no=1492396). 2027-01-01에 이 값으로 바꿀 것.
+//  - 장기요양보험료율: 건강보험료 대비 13.14% (2026년). 2027년분은 **13.90%(소득 대비 0.9994%)** 결정 —
+//    2026-10-30 장기요양위원회(복지부 보도자료 list_no=1492396). 국민연금처럼 연도별 표로 들어 1월 1일에 스스로 바뀐다.
+//    ⚠️ 2026-12-22 현재 시행령 제4조 개정은 공포 전(작년에도 12-30 공포·1-1 시행). 공포되면 값을 한 번 대조할 것.
 //  - 고용보험 실업급여 요율: 근로자 0.9%
 //
 // 실제 고지액은 기관별 절사 방식(원단위/10원단위) 차이로 수십 원 오차가 날 수 있다.
@@ -44,12 +45,30 @@ export function pensionRateFor(base: Date = new Date()): number {
   return PENSION_RATE_BY_YEAR[key];
 }
 
+/**
+ * 장기요양보험료율 — 건강보험료에 곱하는 비율.
+ * 2026-12-22 전에는 상수 하나라, 1월 1일이 되면 국민연금만 새 요율로 넘어가고
+ * 장기요양은 옛 요율로 남아 두 해의 값이 섞여 계산될 자리였다.
+ * ⚠️ 퇴사노트 `lib/health-insurance.ts`와 같은 표여야 한다.
+ */
+export const LONG_TERM_CARE_RATE_BY_YEAR = {
+  2026: 0.1314, // 0.9448% ÷ 7.19%
+  2027: 0.139, // 0.9994% ÷ 7.19%
+} as const;
+
+/** 주어진 시점(기본: 오늘)에 적용되는 장기요양보험료율(건강보험료 대비) */
+export function longTermCareRateFor(base: Date = new Date()): number {
+  return base.getFullYear() >= 2027
+    ? LONG_TERM_CARE_RATE_BY_YEAR[2027]
+    : LONG_TERM_CARE_RATE_BY_YEAR[2026];
+}
+
 export const RATES = {
   pension: pensionRateFor(), // 국민연금 근로자 몫 — 2026년 4.75%(총 9.5%), 2027년 5.0%(총 10%)
   pensionBaseMax: 6_590_000, // 기준소득월액 상한 (2026.7~2027.6)
   pensionBaseMin: 410_000, // 기준소득월액 하한 (2026.7~2027.6)
   health: 0.03595, // 건강보험 근로자 3.595% (총 7.19%의 절반) — 2026년
-  longTermCareOfHealth: 0.1314, // 장기요양 = 건강보험료 × 13.14% (2026년)
+  longTermCareOfHealth: longTermCareRateFor(), // 장기요양 = 건강보험료 × 13.14%(2026년), 13.90%(2027년)
   employment: 0.009, // 고용보험(실업급여) 근로자 0.9%
 } as const;
 
@@ -78,14 +97,15 @@ export function pensionBase(monthlyPay: number): number {
 /**
  * 근로자 부담 4대보험 (월 기준).
  * @param monthlyPay 4대보험 부과 대상 월 보수 (비과세 제외 과세대상 급여)
+ * @param base 요율을 고를 시점 (기본: 오늘)
  */
-export function employeeInsurance(monthlyPay: number): InsuranceResult {
+export function employeeInsurance(monthlyPay: number, base: Date = new Date()): InsuranceResult {
   if (!Number.isFinite(monthlyPay) || monthlyPay <= 0) {
     return { pension: 0, health: 0, longTermCare: 0, employment: 0, total: 0 };
   }
-  const pension = floor10(pensionBase(monthlyPay) * RATES.pension);
+  const pension = floor10(pensionBase(monthlyPay) * pensionRateFor(base));
   const health = floor10(monthlyPay * RATES.health);
-  const longTermCare = floor10(health * RATES.longTermCareOfHealth);
+  const longTermCare = floor10(health * longTermCareRateFor(base));
   const employment = floor10(monthlyPay * RATES.employment);
   const total = pension + health + longTermCare + employment;
   return { pension, health, longTermCare, employment, total };
