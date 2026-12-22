@@ -150,7 +150,7 @@ export default function InsurancePage() {
       </section>
 
       <CalcNotes
-        updated="2026-10-02"
+        updated="2026-12-22"
         basis={[
           {
             law: "국민연금법 제88조·시행령 제5조",

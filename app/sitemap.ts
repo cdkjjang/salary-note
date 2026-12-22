@@ -13,19 +13,16 @@ import { SITE_URL } from "@/lib/site";
 const CONTENT_UPDATED =
   [...guides.map((g) => g.updated)].sort().at(-1) ?? "2026-08-23";
 
-/** 계산기 페이지 — 해설을 손볼 때 함께 올릴 것 */
-const CALC_UPDATED = "2026-08-23";
-
 /** 법적 고지·소개 — 거의 바뀌지 않는다. 콘텐츠와 함께 올리지 않는다 */
 const STATIC_UPDATED = "2026-08-21";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE_URL, lastModified: CONTENT_UPDATED, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/calc/salary`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/calc/severance`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/calc/hourly`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/calc/insurance`, lastModified: CALC_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/calc/salary`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/calc/severance`, lastModified: "2026-10-02", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/calc/hourly`, lastModified: "2026-08-27", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/calc/insurance`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/calc/annual-leave`, lastModified: "2026-12-16", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/calc/overtime`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/guide`, lastModified: CONTENT_UPDATED, changeFrequency: "weekly", priority: 0.8 },
