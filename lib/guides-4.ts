@@ -96,7 +96,7 @@ export const guides4: Guide[] = [
         a: "임금 채권 소멸시효는 3년이라 3년 안의 것은 청구할 수 있습니다. 근무 기록과 급여명세서를 모아 두세요.",
       },
     ],
-    related: ["ordinary-wage", "inclusive-wage"],
+    related: ["ordinary-wage", "inclusive-wage", "overtime-limit"],
     cta: { href: "/calc/hourly", label: "시급·수당 계산해보기" },
   },
 ];
