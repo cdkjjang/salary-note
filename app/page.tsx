@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import HomeNotes from "@/components/HomeNotes";
-import Link from "next/link";
+import Link from "@/components/AppLink";
 import { guides } from "@/lib/guides";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import NoteIcon from "@/components/NoteIcon";
